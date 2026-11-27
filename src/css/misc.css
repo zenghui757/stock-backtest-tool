@@ -399,8 +399,6 @@ pre {
 
 
 
-
-
   25% { outline: 3px solid #ef4444; outline-offset: 3px; border-radius: 6px; }
   70% { outline: 3px solid rgba(239, 68, 68, 0.4); outline-offset: 3px; border-radius: 6px; }
 }
@@ -463,31 +461,3 @@ body.op-log-open { padding-bottom: 190px; }
 /* 网格预览等待/提示 */
 .pv-wait { color: var(--muted); font-style: italic; }
 
-/* ===== 私人 API 缺失提醒横幅（发布/分享版缺 private-apis.js 时弹出）===== */
-.api-missing-banner {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1200;
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px;
-  background: #fef3c7; border-bottom: 2px solid #f59e0b;
-  color: #92400e;
-  font-size: 13px; line-height: 1.5;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-  animation: apiBannerIn 0.22s ease-out;
-}
-@keyframes apiBannerIn { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
-.api-missing-text {
-  flex: 1 1 auto; min-width: 0;
-  overflow-wrap: anywhere; word-break: break-word;
-}
-.api-missing-close {
-  flex: 0 0 auto; margin-left: auto;
-  background: transparent; border: none; cursor: pointer;
-  color: #92400e; font-size: 20px; line-height: 1;
-  padding: 0 4px; border-radius: 4px;
-}
-.api-missing-close:hover { background: rgba(146, 64, 14, 0.12); }
-body.dark .api-missing-banner {
-  background: #451a03; border-bottom-color: #b45309; color: #fde68a;
-}
-body.dark .api-missing-close { color: #fde68a; }
-body.dark .api-missing-close:hover { background: rgba(253, 230, 138, 0.14); }

@@ -73,26 +73,32 @@ node tools/gen-structure-graph.js
 - **引擎模块化**：`grid-engine/`、`martingale-engine/` 按职责拆分为 position / trades / liquidation / interest 子模块
 - **Web Components**：`<fee-presets>`、`<borrow-rate-presets>`、`<number-stepper>` 一处封装、多处复用
 
-## 🔒 私人 API 与发布说明
+## 🌐 数据源与发布说明
 
-本项目把**私有端点**与公开端点分离，仓库里只有公开模板，发布 / 分享时**绝不外泄**：
+行情全部来自**公开可访问**的第三方接口，项目里不含任何密钥或私有凭证：
 
-- **`src/js/core/private-apis.js`**：公开的空模板，随仓库一起分发。`index.html` 直接引用它，
-  所以文件必须存在 —— 这样任何环境打开页面都**不会出现 404**。
-- **`src/js/core/private-apis.local.js`**：真实私有端点只放这里，已在 `.gitignore` 中，
-  **不入库、发布时自动剔除**。需要启用时，把里面的赋值语句复制到 `private-apis.js`。
-- **`src/js/core/config.js`**：运行时从 `window.PRIVATE_APIS` 读取端点；为空时该数据源
-  降级为空串（不影响其他公开数据源）。
+| 数据源 | 用途 |
+| --- | --- |
+| 腾讯 `qt.gtimg.cn` / `web.ifzq.gtimg.cn` | A股、美股实时行情与复权 K 线 |
+| 东方财富 `fund.eastmoney.com` / `fundsuggest` | 基金净值与代码搜索 |
+| Binance `data-api.binance.vision` | 加密货币行情 |
+| 聚合接口（`optional-apis.js`） | 美股兜底 / 可选数据源 |
 
-### 生成可发布版本（自动剔除私有端点）
+- **`src/js/core/optional-apis.js`**：可选数据源集中在这里，写的是公开接口（本项目用的是去广告镜像）。
+  想换源改一行即可，不碰业务代码。
+- **`src/js/core/config.js`**：从 `window.OPTIONAL_APIS` 读取；字段为空时该源自动降级，
+  不影响其他数据源，也不会报错。
+
+> 第三方接口随时可能变更或限流。任一源失效时功能会降级而不是崩溃，
+> 需要稳定数据的话建议接入自己的付费行情源。
+
+### 生成可发布版本
 
 ```bash
 node publish.js     # 等价于 npm run publish
-# 生成同级目录「股票回测工具-手机版最终版-dist」，已剔除 private-apis.local.js
-# 部署该 -dist 目录即完成安全发布；不要直接部署源码根目录
+# 生成同级目录「股票回测工具-手机版最终版-dist」，只剔除 .git / node_modules / 日志
+# 把整个 -dist 目录交给任意静态服务器即可部署
 ```
-
-> 发布产物里 `private-apis.js`（空模板）会保留，页面加载零报错。
 
 ## 📄 License
 

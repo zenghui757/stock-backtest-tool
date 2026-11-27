@@ -5,8 +5,8 @@
  * 加载顺序必须位于所有业务脚本之前。
  * ============================================================
  */
-// 私人测试 API：从 private-apis.js 注入的 window.PRIVATE_APIS 读取；缺失时为空串（兜底源优雅降级，启动时会提醒）
-const DINGTOU_API = (window.PRIVATE_APIS && window.PRIVATE_APIS.dingtou) || ""; // 原站聚合 API（美股兜底/可选数据源）
+// 可选数据源：从 optional-apis.js 注入的 window.OPTIONAL_APIS 读取；缺失时为空串（该源优雅降级）
+const DINGTOU_API = (window.OPTIONAL_APIS && window.OPTIONAL_APIS.dingtou) || ""; // 公开聚合行情（美股兜底/可选数据源）
 const GT_QUOTE = "https://qt.gtimg.cn/q="; // 腾讯实时行情（GBK 编码，最新价/名称/交易所后缀）
 const US_KLINE = "https://web.ifzq.gtimg.cn/appstock/app/usfqkline/get?param="; // 腾讯美股前复权K线
 const US_KLINE_RAW = "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param="; // 腾讯美股K线（不复权，真实成交价，约1600根上限）
