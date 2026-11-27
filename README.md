@@ -75,29 +75,28 @@ node tools/gen-structure-graph.js
 
 ## 🔒 私人 API 与发布说明
 
-本项目把**作者私有测试端点**与公开端点分离，发布 / 分享时**绝不外泄**：
+本项目把**私有端点**与公开端点分离，仓库里只有公开模板，发布 / 分享时**绝不外泄**：
 
-- **`src/js/core/private-apis.js`**：唯一存放私人端点的文件（当前仅 `dingtou` 原站聚合 API）。**已在 `.gitignore` 中忽略，发布时自动剔除。**
-- **`src/js/core/private-apis.js.example`**：同名模板，不含任何密钥，随仓库保留。使用者复制为 `private-apis.js` 并填入自己的端点即可启用。
-- **`src/js/core/config.js`**：运行时从 `window.PRIVATE_APIS` 读取端点；缺失时该数据源降级为空串（不影响其他公开数据源），并在**启动时弹出顶部提醒横幅**，引导使用者自行创建 `private-apis.js`。
+- **`src/js/core/private-apis.js`**：公开的空模板，随仓库一起分发。`index.html` 直接引用它，
+  所以文件必须存在 —— 这样任何环境打开页面都**不会出现 404**。
+- **`src/js/core/private-apis.local.js`**：真实私有端点只放这里，已在 `.gitignore` 中，
+  **不入库、发布时自动剔除**。需要启用时，把里面的赋值语句复制到 `private-apis.js`。
+- **`src/js/core/config.js`**：运行时从 `window.PRIVATE_APIS` 读取端点；为空时该数据源
+  降级为空串（不影响其他公开数据源）。
 
-### 生成可发布版本（自动剔除私人文件）
+### 生成可发布版本（自动剔除私有端点）
 
 ```bash
-node publish.js
-# 生成桌面上的「股票回测工具-手机版最终版-dist」目录，已自动剔除 private-apis.js
+node publish.js     # 等价于 npm run publish
+# 生成同级目录「股票回测工具-手机版最终版-dist」，已剔除 private-apis.local.js
 # 部署该 -dist 目录即完成安全发布；不要直接部署源码根目录
 ```
 
-> 说明：已发布版本中 `index.html` 仍保留 `<script src="private-apis.js">` 一行，
-> 因文件不存在会 404（无害），但正是借此触达启动横幅提醒。若你希望零报错，
-> 部署前手动删除该 `<script>` 行即可。
+> 发布产物里 `private-apis.js`（空模板）会保留，页面加载零报错。
 
 ## 📄 License
 
-MIT License
-
-Copyright (c) 2026 股票回测工具
+[MIT](./LICENSE) © 2026 zenghui757
 
 ---
 

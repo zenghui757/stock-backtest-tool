@@ -15,6 +15,6 @@ temp/
 *.rar
 *.7z
 
-# 私人测试 API：含作者私有端点，发布/分享时自动剔除，不入库
-src/js/core/private-apis.js
+# 私人端点：真实端点只留本地，不入库（private-apis.js 本身是公开空模板，要入库）
+src/js/core/private-apis.local.js
 

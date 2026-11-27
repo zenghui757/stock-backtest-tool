@@ -23,15 +23,22 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ====== 私人 API 配置缺失提醒 ======
-// 发布 / 分享版本会剔除 private-apis.js，启动时此函数检测到缺失即弹出横幅，
-// 提示使用者自行创建 private-apis.js 并填入自己的端点（参考 private-apis.js.example）。
+// private-apis.js 现在是随仓库分发的空模板（因此页面不会 404），私有端点是否配置
+// 属于可选增强。为避免每次打开都弹，提醒只在首次出现，关掉后记住不再打扰。
+const PRIVATE_API_HINT_KEY = "privateApisHintSeen";
+
 function checkPrivateApis() {
   const hasDingtou = !!(window.PRIVATE_APIS && window.PRIVATE_APIS.dingtou);
   if (hasDingtou) return; // 已配置，不打扰
+  try {
+    if (localStorage.getItem(PRIVATE_API_HINT_KEY) === "1") return;
+  } catch (e) {
+    /* 隐私模式下 localStorage 不可用，按未看过处理 */
+  }
   const zh =
-    "未检测到 private-apis.js：美股兜底数据源（原站聚合 API）未配置。如需使用，请创建 src/js/core/private-apis.js 并填入你自己的端点（参考 private-apis.js.example）。";
+    "未配置私有端点：美股兜底数据源（原站聚合 API）处于关闭状态，其余数据源不受影响。如需启用，把 private-apis.local.js 里的赋值语句复制到 private-apis.js。";
   const en =
-    "private-apis.js not found: the US-market fallback data source (DingtouApp API) is not configured. To enable it, create src/js/core/private-apis.js with your own endpoint (see private-apis.js.example).";
+    "Private endpoint not configured: the US-market fallback data source (DingtouApp API) is disabled. Other sources are unaffected. To enable it, copy the assignment from private-apis.local.js into private-apis.js.";
   showApiMissingBanner(IS_EN ? en : zh);
 }
 function showApiMissingBanner(msg) {
@@ -52,7 +59,14 @@ function showApiMissingBanner(msg) {
     close.className = "api-missing-close";
     close.setAttribute("aria-label", "关闭");
     close.textContent = "×";
-    close.addEventListener("click", () => banner.remove());
+    close.addEventListener("click", () => {
+      try {
+        localStorage.setItem(PRIVATE_API_HINT_KEY, "1");
+      } catch (e) {
+        /* ignore */
+      }
+      banner.remove();
+    });
     banner.appendChild(close);
   } catch (e) {
     /* ignore */
