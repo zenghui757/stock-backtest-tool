@@ -1,0 +1,448 @@
+<!doctype html>
+<!--
+  股票回测工具 - 入口页面（index.html，多文件拆分版）
+  结构：头部（品牌/导航/语言/颜色/主题）→ 三个面板（定投回测/马丁格尔/复利计算器）→ 页脚
+  - 逻辑按功能拆分至 js/ 目录下的多个文件（见 main.js 头注释的加载顺序）
+  编码：UTF-8（带 BOM）；样式见 styles.css
+-->
+<html lang="zh-CN">
+<head>
+  <!-- Base -->
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <!-- viewport-fit=cover：启用 iOS 刘海屏/Home 指示条安全区；shrink-to-fit=no 避免 iOS 自动缩放 -->
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,shrink-to-fit=no" />
+  <meta http-equiv="x-ua-compatible" content="IE=edge" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="dark light" />
+  <!-- 移动端 Web App 相关 -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="股票回测工具" />
+  <meta name="format-detection" content="telephone=no" />
+  <!-- Title & Description -->
+  <title>股票回测工具 - 定投回测计算器（美股 / A股 / 基金）</title>
+  <meta
+    name="description"
+    content="免费定投回测工具：自动获取标的近五年日线走势，秒算定投收益率、复利增长与 DCA 回测表现，并生成可视化收益曲线。支持美股、A股与公募基金代码输入，一键完成模拟。"
+  />
+  <meta name="author" content="股票回测工具" />
+  <meta name="application-name" content="股票回测工具 - 定投回测计算器" />
+  <!-- Theme Colors -->
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb" />
+  <!-- Icons -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Cpath d='M14 44 L28 30 L37 38 L50 22' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/css/variables.css" />
+  <link rel="stylesheet" href="src/css/base.css" />
+  <link rel="stylesheet" href="src/css/layout.css" />
+  <link rel="stylesheet" href="src/css/symbols.css" />
+  <link rel="stylesheet" href="src/css/forms.css" />
+  <link rel="stylesheet" href="src/css/calendar.css" />
+  <link rel="stylesheet" href="src/css/tables.css" />
+  <link rel="stylesheet" href="src/css/charts.css" />
+  <link rel="stylesheet" href="src/css/martingale.css" />
+  <link rel="stylesheet" href="src/css/compare.css" />
+  <link rel="stylesheet" href="src/css/footer.css" />
+  <link rel="stylesheet" href="src/css/misc.css" />
+  <link rel="stylesheet" href="src/css/mobile.css" />
+  <link rel="stylesheet" href="src/css/leverage.css" />
+  <!-- Theme & Redirect Scripts -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var storageKey = "dca-theme";
+      try {
+        var saved = localStorage.getItem(storageKey);
+        if (saved === "day") {
+          root.setAttribute("data-theme", "day");
+          return;
+        }
+        if (saved === "night") {
+          root.removeAttribute("data-theme");
+          return;
+        }
+      } catch (err) {
+        // ignore storage errors
+      }
+      if (
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: light)").matches
+      ) {
+        root.setAttribute("data-theme", "day");
+      }
+    })();
+  </script>
+</head>
+<body>
+ <header class="site-header">
+  <div class="wrap header-inner">
+   <a class="brand" href="./" aria-label="股票回测工具">
+    <span class="brand-text" data-i18n="brand">股票回测工具</span>
+   </a>
+   <select id="tabSelect" class="nav-select" aria-label="功能切换">
+    <option value="panel-dca" data-i18n="navBacktest" selected>定投回测</option>
+    <option value="panel-martingale" data-i18n="navMartingale">马丁格尔</option>
+    <option value="panel-grid" data-i18n="navGrid">网格回测</option>
+    <option value="panel-calc" data-i18n="navCalc">复利计算器</option>
+    <option value="panel-leverage" data-i18n="navLeverage">杠杆模拟器</option>
+   </select>
+   <div class="header-actions">
+    <select id="langSelect" class="lang-select" aria-label="Language / 语言">
+     <option value="zh">中文</option>
+     <option value="en">EN</option>
+    </select>
+    <select id="fontSizeSelect" class="lang-select font-size-select" aria-label="字体大小 / Font size" title="字体大小 / Font size">
+     <option value="90">90%</option>
+     <option value="100" selected>100%</option>
+     <option value="110">110%</option>
+     <option value="125">125%</option>
+    </select>
+    <button id="colorModeToggle" class="lang-select color-mode-toggle" type="button" title="涨跌颜色">绿涨红跌</button>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
+     <span class="theme-icon" aria-hidden="true">☾</span>
+     <span class="visually-hidden">切换到白天模式</span>
+    </button>
+   </div>
+  </div>
+ </header>
+ <main>
+  <section id="panel-dca" class="tab-panel is-active">
+   <div class="wrap">
+    <div class="topbar" role="presentation">
+     <div class="topbar-title">
+      <span class="topbar-kicker" data-i18n="topbarKicker">标的回测</span>
+      <h1 data-i18n="topbarTitle">定投回测计算器</h1>
+      <h2 class="visually-hidden" data-i18n="contentOverview">定投回测计算器 内容概览</h2>
+     </div>
+     <div class="topbar-actions">
+      <label class="switch-field compare-switch">
+       <input type="checkbox" id="compareToggle" class="switch-input" />
+       <span class="switch-track"></span>
+       <span class="switch-label" data-i18n="compareLabel">对比</span>
+      </label>
+      <select id="compareCols" class="lang-select compare-cols" hidden aria-label="对比栏数">
+       <option value="2">2 栏</option>
+       <option value="3">3 栏</option>
+       <option value="4">4 栏</option>
+      </select>
+      <div class="topbar-badge">
+       <span class="dot" aria-hidden="true"></span>
+       <span data-i18n="topbarBadge">最新行情已同步</span>
+      </div>
+     </div>
+    </div>
+    <div id="dcaContent"></div>
+   </div>
+  </section>
+  <section id="panel-martingale" class="tab-panel">
+   <div class="wrap">
+    <div class="topbar" role="presentation">
+     <div class="topbar-title">
+      <span class="topbar-kicker" data-i18n="martingaleKicker">马丁格尔回测</span>
+      <h1 data-i18n="martingaleTitle">马丁格尔策略回测</h1>
+      <h2 class="visually-hidden" data-i18n="martingaleOverview">马丁格尔策略回测 内容概览</h2>
+     </div>
+     <div class="topbar-actions">
+      <div class="topbar-badge">
+       <span class="dot" aria-hidden="true"></span>
+       <span data-i18n="topbarBadge">最新行情已同步</span>
+      </div>
+     </div>
+    </div>
+    <div id="martingaleContent"></div>
+   </div>
+  </section>
+  <section id="panel-grid" class="tab-panel">
+   <div class="wrap">
+    <div class="topbar" role="presentation">
+     <div class="topbar-title">
+      <span class="topbar-kicker" data-i18n="gridKicker">网格回测</span>
+      <h1 data-i18n="gridTitle">网格交易策略回测</h1>
+      <h2 class="visually-hidden" data-i18n="gridOverview">网格交易策略回测 内容概览</h2>
+     </div>
+     <div class="topbar-actions">
+      <div class="topbar-badge">
+       <span class="dot" aria-hidden="true"></span>
+       <span data-i18n="topbarBadge">最新行情已同步</span>
+      </div>
+     </div>
+    </div>
+    <div id="gridContent"></div>
+   </div>
+  </section>
+  <section id="panel-calc" class="tab-panel">
+   <div class="wrap">
+    <div class="topbar" role="presentation">
+     <div class="topbar-title">
+      <span class="topbar-kicker" data-i18n="calcKicker">复利计算器</span>
+      <h1 data-i18n="calcTitle">复利计算器</h1>
+      <h2 class="visually-hidden" data-i18n="calcOverview">复利计算器 内容概览</h2>
+      <p class="topbar-subtitle" data-i18n="calcSubtitle">估算在恒定收益率与定投频率下的复利增长与资产表现。</p>
+     </div>
+     <div class="topbar-actions">
+      <div class="topbar-badge">
+       <span class="dot" aria-hidden="true"></span>
+       <span data-i18n="calcBadge">模拟收益实时计算</span>
+      </div>
+     </div>
+    </div>
+    <section class="card calc-card">
+     <div class="card-section-title">
+      <div class="title-main">
+       <h3 data-i18n="calcCardTitle">复利收益估算</h3>
+      </div>
+      <p class="title-note" data-i18n="calcCardNote">快速估算恒定收益条件下的复利增长表现</p>
+     </div>
+     <form id="simpleCalcForm" class="calc-form">
+      <div class="grid2 calc-grid">
+       <div class="calc-field">
+        <label for="calcAnnualRate" data-i18n="calcRate">年化收益率</label>
+        <div class="input-with-unit has-stepper" data-step-fallback="0.1">
+         <input id="calcAnnualRate" type="number" value="8" min="0" step="0.1" />
+         <span class="unit">%</span>
+         <div class="input-stepper">
+          <button type="button" class="step-btn" data-direction="1" aria-label="增加数值">▲</button>
+          <button type="button" class="step-btn" data-direction="-1" aria-label="减少数值">▼</button>
+         </div>
+        </div>
+       </div>
+       <div class="calc-field">
+        <label for="calcYears" data-i18n="calcYears">投资时长</label>
+        <div class="input-with-unit has-stepper" data-step-fallback="0.5">
+         <input id="calcYears" type="number" value="5" min="0" step="0.5" />
+         <span class="unit">年</span>
+         <div class="input-stepper">
+          <button type="button" class="step-btn" data-direction="1" aria-label="增加数值">▲</button>
+          <button type="button" class="step-btn" data-direction="-1" aria-label="减少数值">▼</button>
+         </div>
+        </div>
+       </div>
+       <div class="calc-field">
+        <label for="calcInitial" data-i18n="calcInitial">初始投入金额</label>
+        <div class="input-with-unit has-stepper" data-step-fallback="100">
+         <input id="calcInitial" type="number" value="10000" min="0" step="100" />
+         <div class="input-stepper">
+          <button type="button" class="step-btn" data-direction="1" aria-label="增加数值">▲</button>
+          <button type="button" class="step-btn" data-direction="-1" aria-label="减少数值">▼</button>
+         </div>
+        </div>
+       </div>
+       <div class="calc-field">
+        <label for="calcPeriodic" data-i18n="calcPeriodic">定期投入金额</label>
+        <div class="input-with-unit has-stepper" data-step-fallback="100">
+         <input id="calcPeriodic" type="number" value="2000" min="0" step="100" />
+         <div class="input-stepper">
+          <button type="button" class="step-btn" data-direction="1" aria-label="增加数值">▲</button>
+          <button type="button" class="step-btn" data-direction="-1" aria-label="减少数值">▼</button>
+         </div>
+        </div>
+       </div>
+       <div class="calc-field">
+        <label for="calcFrequency" data-i18n="calcFreq">定期投入频率</label>
+        <select id="calcFrequency">
+         <option value="12" data-i18n="freqMonthly">每月</option>
+         <option value="52" data-i18n="freqWeekly">每周</option>
+         <option value="4" data-i18n="freqQuarterly">每季度</option>
+         <option value="1" data-i18n="freqYearly">每年</option>
+        </select>
+       </div>
+       <div class="calc-field">
+        <label for="calcFeeRate" data-i18n="calcFee">手续费率</label>
+        <div class="fee-presets calc-fee-presets" role="group" aria-label="费率预设">
+         <button class="chip range-tab" type="button" data-fee-preset="em" title="佣金 0.025%（万2.5），最低 5 元">东方财富</button>
+         <button class="chip range-tab" type="button" data-fee-preset="binance" title="现货 0.10%，最低 0.1">Binance 普通</button>
+         <button class="chip range-tab" type="button" data-fee-preset="binance-vip" title="现货 0.05%（VIP），最低 0.1">Binance VIP</button>
+        </div>
+        <div class="input-with-unit has-stepper" data-step-fallback="0.05">
+         <input id="calcFeeRate" type="number" value="0" min="0" step="0.05" />
+         <span class="unit">%</span>
+         <div class="input-stepper">
+          <button type="button" class="step-btn" data-direction="1" aria-label="增加数值">▲</button>
+          <button type="button" class="step-btn" data-direction="-1" aria-label="减少数值">▼</button>
+         </div>
+        </div>
+       </div>
+       <div class="calc-field">
+        <label for="calcMinFee" data-i18n="calcMinFee">单次最低手续费</label>
+        <div class="input-with-unit has-stepper" data-step-fallback="1">
+         <input id="calcMinFee" type="number" value="0" min="0" step="1" />
+         <div class="input-stepper">
+          <button type="button" class="step-btn" data-direction="1" aria-label="增加数值">▲</button>
+          <button type="button" class="step-btn" data-direction="-1" aria-label="减少数值">▼</button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="row end calc-actions">
+       <button class="btn" type="submit" data-i18n="calcSubmit">开始计算</button>
+      </div>
+     </form>
+    </section>
+    <section class="card calc-result-card">
+     <div class="card-section-title">
+      <div class="title-main">
+       <h3 data-i18n="calcResultTitle">估算结果</h3>
+      </div>
+      <p class="title-note" data-i18n="calcResultNote">仅供参考，未考虑税费与滑点</p>
+     </div>
+     <div class="metrics calc-metrics">
+      <div class="metric">
+       <span class="metric-label" data-i18n="calcTotalValue">预估总资产</span>
+       <span class="metric-value" id="calcTotalValue">—</span>
+      </div>
+      <div class="metric">
+       <span class="metric-label" data-i18n="calcTotalInvested">累计投入</span>
+       <span class="metric-value" id="calcTotalInvested">—</span>
+      </div>
+      <div class="metric">
+       <span class="metric-label" data-i18n="calcProfit">预计收益</span>
+       <span class="metric-value" id="calcProfit">—</span>
+      </div>
+      <div class="metric">
+       <span class="metric-label" data-i18n="calcFees">累计手续费</span>
+       <span class="metric-value" id="calcFees">—</span>
+      </div>
+     </div>
+     <div class="calc-chart-block">
+      <div class="chart-legend" id="calcChartLegend">
+       <button class="legend-item is-active" type="button" data-series="invested">
+        <span class="swatch swatch-invested"></span>
+        <span data-i18n="calcLegendInvested">累计投入</span>
+       </button>
+       <button class="legend-item is-active" type="button" data-series="value">
+        <span class="swatch swatch-value"></span>
+        <span data-i18n="calcLegendValue">预估资产</span>
+       </button>
+      </div>
+      <canvas id="calcChart" class="calc-canvas" width="900" height="300" aria-label="复利增长曲线" role="img"></canvas>
+      <div class="muted small-text" id="calcChartStatus"></div>
+     </div>
+     <div class="calc-chart-block roi-chart-block">
+      <div class="details-head">
+       <h4 data-i18n="roiChartTitle">收益率走势</h4>
+       <div class="muted small-text" data-i18n="roiChartHint">持有市值/投入资金</div>
+      </div>
+      <canvas id="calcRoiChart" class="roi-canvas" width="900" height="200" aria-label="收益率走势" role="img"></canvas>
+      <div id="calcRoiTooltip" class="chart-tooltip" hidden></div>
+      <div class="muted small-text" id="calcRoiStatus"></div>
+     </div>
+     <p class="muted small-text" data-i18n="calcFootnote">结果仅供参考，未考虑税费与实际交易约束。</p>
+    </section>
+    <section class="card glossary-card">
+     <div class="card-section-title">
+      <div class="title-main">
+       <h3 data-i18n="glossaryTitle">名词注释</h3>
+      </div>
+     </div>
+     <div id="calcGlossary" class="glossary-body"></div>
+    </section>
+   </div>
+  </section>
+  <section id="panel-leverage" class="tab-panel">
+   <div class="wrap">
+    <div class="topbar" role="presentation">
+     <div class="topbar-title">
+      <span class="topbar-kicker" data-i18n="lvKicker">杠杆模拟</span>
+      <h1 data-i18n="lvTitle">杠杆模拟器</h1>
+      <h2 class="visually-hidden" data-i18n="lvOverview">杠杆模拟器 内容概览</h2>
+      <p class="topbar-subtitle" data-i18n="lvSubtitle">基于真实行情模拟按日重置的杠杆虚拟标的，对比其与原始标的的收益与回撤。</p>
+     </div>
+     <div class="topbar-actions">
+      <div class="topbar-badge">
+       <span class="dot" aria-hidden="true"></span>
+       <span data-i18n="topbarBadge">最新行情已同步</span>
+      </div>
+     </div>
+    </div>
+    <div id="leverageContent"></div>
+   </div>
+  </section>
+ </main>
+ <footer class="site-footer">
+  <div class="wrap footer-inner">
+   <p class="footer-disclaimer" data-i18n="footerDisclaimer">
+    本工具提供的行情、历史数据与计算结果仅供参考，可能存在延迟、缺失或误差；请以交易所、发行人或基金管理人等官方公开信息为准。本网站内容不构成任何投资建议或要约，投资有风险，过往表现不代表未来结果。使用本网站即表示你理解并自行承担相关风险。
+   </p>
+   <div class="footer-meta">
+    <span class="footer-meta-item" data-i18n="footerCopyright">© 2026 股票回测工具. All rights reserved.</span>
+   </div>
+  </div>
+ </footer>
+  <!-- 移动端导航已合并到页头下拉选择 #tabSelect，不再单独维护底部标签栏 -->
+  <div class="scroll-controls" aria-label="页面导航">
+  <button class="scroll-btn" id="scrollTopBtn" type="button" aria-label="返回顶部">↑</button>
+  <button class="scroll-btn" id="scrollBottomBtn" type="button" aria-label="跳至底部">↓</button>
+ </div>
+ <script defer src="src/js/core/private-apis.js"></script>
+ <script defer src="src/js/core/config.js"></script>
+ <script defer src="src/js/core/deps.js"></script>
+ <script defer src="src/js/core/i18n-text.js"></script>
+ <script defer src="src/js/core/i18n-zh.js"></script>
+<script defer src="src/js/core/i18n-en.js"></script>
+<script defer src="src/js/core/i18n-html.js"></script>
+ <script defer src="src/js/core/i18n-grid.js"></script>
+ <script defer src="src/js/core/i18n-common.js"></script>
+ <script defer src="src/js/core/i18n-dca.js"></script>
+ <script defer src="src/js/core/i18n-martingale.js"></script>
+ <script defer src="src/js/core/glossary.js"></script>
+ <script defer src="src/js/core/asset-config.js"></script>
+ <script defer src="src/js/core/utils.js"></script>
+ <script defer src="src/js/core/widgets.js"></script>
+ <script>window.addEventListener("load",()=>{Deps.register("Utils",typeof Utils!=="undefined"?Utils:null);Deps.register("Widgets",typeof Widgets!=="undefined"?Widgets:null);})</script>
+ <script defer src="src/js/core/base-panel.js"></script>
+ <script defer src="src/js/core/i18n-runtime.js"></script>
+ <script defer src="src/js/data/data-quote.js"></script>
+<script defer src="src/js/data/data-search.js"></script>
+<script defer src="src/js/data/data-crypto.js"></script>
+<script defer src="src/js/data/data-series.js"></script>
+ <script defer src="src/js/engine/engines.js"></script>
+ <script defer src="src/js/engine/martingale-engine/position.js"></script>
+ <script defer src="src/js/engine/martingale-engine/trades.js"></script>
+ <script defer src="src/js/engine/martingale-engine/interest.js"></script>
+ <script defer src="src/js/engine/martingale-engine.js"></script>
+ <script defer src="src/js/engine/martingale-optimize.js"></script>
+ <script defer src="src/js/engine/grid-engine/position.js"></script>
+ <script defer src="src/js/engine/grid-engine/trades.js"></script>
+ <script defer src="src/js/engine/grid-engine/liquidation.js"></script>
+ <script defer src="src/js/engine/grid-engine/interest.js"></script>
+ <script defer src="src/js/engine/grid-engine.js"></script>
+ <script defer src="src/js/components/calendar.js"></script>
+ <script defer src="src/js/components/templates.js"></script>
+ <script defer src="src/js/components/martingale-template.js"></script>
+ <script defer src="src/js/components/kline-render.js"></script>
+ <script defer src="src/js/components/kline-hover.js"></script>
+ <script defer src="src/js/components/kline-gestures.js"></script>
+ <script defer src="src/js/components/roi-chart.js"></script>
+ <script defer src="src/js/components/symbol-section.js"></script>
+ <script defer src="src/js/components/dca-chart-render.js"></script>
+ <script defer src="src/js/components/dca-chart.js"></script>
+ <script defer src="src/js/components/dca-table.js"></script>
+ <script defer src="src/js/components/dca-kline.js"></script>
+  <script defer src="src/js/components/dca-summary.js"></script>
+  <script defer src="src/js/components/dca-backtest.js"></script>
+  <script defer src="src/js/components/dca-extras.js"></script>
+  <script defer src="src/js/components/extras-common.js"></script>
+  <script defer src="src/js/components/dca-panel.js"></script>
+ <script defer src="src/js/components/martingale-kline.js"></script>
+ <script defer src="src/js/components/martingale-result.js"></script>
+ <script defer src="src/js/components/martingale-panel.js"></script>
+ <script defer src="src/js/components/martingale-optimize.js"></script>
+  <script defer src="src/js/components/grid-template.js"></script>
+  <script defer src="src/js/components/grid-backtest.js"></script>
+  <script defer src="src/js/components/grid-extras.js"></script>
+ <script defer src="src/js/components/grid-panel.js"></script>
+ <script defer src="src/js/components/leverage-template.js"></script>
+ <script defer src="src/js/components/leverage-panel.js"></script>
+ <script defer src="src/js/components/calc.js"></script>
+ <script defer src="src/js/app/app.js"></script>
+ <script defer src="src/js/core/logger.js"></script>
+<script defer src="src/js/app/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+/*
+ * 名词注释 / 对比模式 / 计算器画布（compare.css）
+ * glossary 网格、对比模式固定栏宽与拖拽、涨跌颜色按钮、英文适配。
+ */
+/* ====== 名词注释 ====== */
+.glossary-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px 18px;
+  margin-top: 4px;
+}
+.glossary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent 45%);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent 10%);
+}
+.glossary-item strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.glossary-item span {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ====== 对比模式（统一固定栏宽，原生水平滚动条常显） ====== */
+.compare-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.compare-grid.cols-2 {
+  grid-template-columns: repeat(2, 680px);
+}
+.compare-grid.cols-3 {
+  grid-template-columns: repeat(3, 680px);
+}
+.compare-grid.cols-4 {
+  grid-template-columns: repeat(4, 680px);
+}
+.compare-col {
+  min-width: 0;
+}
+/* 空白区域按住可左右拖动 */
+.compare-grid {
+  cursor: grab;
+}
+.compare-grid.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+/* 对比模式下固定标的选择卡片高度，保证各栏横向对齐 */
+.compare-grid .symbol-card {
+  min-height: 520px;
+}
+/* 对比模式下取消宽度限制，网格使用全部可用宽度 */
+#panel-dca.compare-active .wrap {
+  max-width: none;
+}
+.calc-chart-block {
+  margin-top: 16px;
+}
+.calc-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: 260px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent 15%);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent 45%);
+  border-radius: 20px;
+  cursor: crosshair;
+  box-shadow: var(--shadow-light);
+}
+.color-mode-toggle {
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* 涨跌颜色按钮中的"红/绿"文字着色 */
+.cm-red {
+  color: #ef4444;
+  font-weight: 700;
+}
+.cm-green {
+  color: #22c55e;
+  font-weight: 700;
+}
+.lang-select {
+  flex-shrink: 0;
+}
+/* 英文模式下自动适配较长的文本 */
+html[lang="en"] .card-section-title .title-note {
+  white-space: normal;
+  text-align: right;
+  max-width: min(60ch, 100%);
+  margin-left: auto;
+}
+html[lang="en"] .color-mode-toggle {
+  font-size: 11px;
+}
+html[lang="en"] .brand-text {
+  font-size: 20px;
+}
+html[lang="en"] .nav-tab {
+  font-size: 14px;
+}
+html[lang="en"] .lang-select {
+  font-size: 12px;
+  padding: 9px 10px;
+}
+html[lang="en"] #symbolInput {
+  min-width: 220px;
+}
+html[lang="en"] .topbar-subtitle {
+  max-width: 62ch;
+}

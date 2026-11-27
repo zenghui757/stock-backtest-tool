@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-publish/
+build/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+tmp/
+temp/
+.workbuddy/
+*.zip
+*.rar
+*.7z
+
+# 私人测试 API：含作者私有端点，发布/分享时自动剔除，不入库
+src/js/core/private-apis.js
+

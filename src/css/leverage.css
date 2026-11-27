@@ -1,0 +1,79 @@
+/* ============================================================
+   杠杆模拟器（leverage.css）
+   仅补充「双K线对比」所需的布局样式；
+   其余（.card / .metrics / .kline-canvas / .kline-nav-btn 等）
+   复用已有 charts.css / forms.css / layout.css。
+   ============================================================ */
+
+/* 单张K线对比块：标题行 + 画布 + 状态 */
+.lv-kline-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.lv-kline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+/* 逐图全屏按钮（已继承 .kline-nav-btn 外观，这里只做尺寸收敛） */
+.lv-fs {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  border-radius: 8px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/* 全屏按钮在标题行内右对齐时收一点外边距 */
+.lv-kline-head .lv-fs {
+  margin-left: auto;
+}
+
+/* 对比卡内两块K线之间的分隔已由 .charts-divider 提供，
+   这里仅给画布一个轻微的纵向呼吸空间 */
+.lv-kline-block .kline-canvas {
+  margin-top: 2px;
+}
+
+/* 结果指标卡：与通用 .metrics 一致即可，无需额外覆盖 */
+#leverageContent .metrics {
+  margin-top: 6px;
+}
+
+/* 结果提示语 */
+.result-message {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* 参数卡：让"开始模拟"按钮在栅格中垂直居中靠下 */
+.form-field--action {
+  display: flex;
+  align-items: flex-end;
+}
+
+.form-field--action .btn-run {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* ====== 移动端：参数栅格纵向堆叠，K线块间距收缩 ====== */
+@media (max-width: 767px) {
+  .lv-kline-head {
+    font-size: 0.9rem;
+  }
+  .lv-kline-block {
+    padding: 8px 0;
+  }
+}

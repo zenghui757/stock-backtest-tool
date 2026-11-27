@@ -1,0 +1,275 @@
+/*
+ * 布局基础与头部（base.css）
+ * 页面/body、吸顶头部、品牌、导航页签、主题/语言/颜色控件。
+ */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    Segoe UI,
+    Arial;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 90%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 82%, transparent) 60%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 100%
+    ),
+    var(--bg);
+  color: var(--ink);
+  transition:
+    background 0.6s ease,
+    color 0.6s ease;
+}
+.site-header {
+  background: color-mix(in srgb, var(--surface) 86%, transparent 14%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--border) 65%, transparent 35%);
+  transition:
+    background 0.6s ease,
+    border-color 0.6s ease,
+    box-shadow 0.6s ease;
+  position: sticky; /* 顶部导航固定吸顶 */
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 46px -20px rgba(15, 23, 42, 0.22);
+  width: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4px 20px;
+  min-height: 0;
+  flex-wrap: nowrap; /* 头部保持单行，过宽时可横向滚动 */
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.header-inner::-webkit-scrollbar {
+  display: none;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand-text {
+  display: inline-flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(120deg, var(--accent) 0%, var(--accent-alt) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding: 10px 0;
+  user-select: none;
+}
+@media (max-width: 640px) {
+  .brand-text {
+    font-size: 21px;
+  }
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap; /* 导航过宽时自动换行 */
+  flex-shrink: 1;
+  min-width: 0;
+}
+.nav-tab {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-tab:hover,
+.nav-tab:focus-visible {
+  color: var(--ink);
+  outline: none;
+}
+.nav-tab.is-active {
+  color: var(--ink);
+}
+.nav-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 999px 999px 0 0;
+}
+/* 页头下拉导航（替代原按钮式标签页，避免窄屏折行成两行） */
+.nav-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid color-mix(in srgb, var(--border) 65%, var(--accent) 35%);
+  background-color: color-mix(in srgb, var(--surface) 85%, rgba(37, 99, 235, 0.08) 15%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 9px 34px 9px 14px;
+  cursor: pointer;
+  min-width: 132px;
+  max-width: 210px;
+  flex: 0 1 auto;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+.nav-select:hover,
+.nav-select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--border) 65%, var(--accent) 35%);
+  background: color-mix(
+    in srgb,
+    var(--surface) 85%,
+    rgba(37, 99, 235, 0.08) 15%
+  );
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    border-color 0.4s ease,
+    color 0.4s ease,
+    background 0.4s ease;
+}
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid color-mix(in srgb, var(--border) 65%, var(--accent) 35%);
+  background: color-mix(
+    in srgb,
+    var(--surface) 85%,
+    rgba(37, 99, 235, 0.08) 15%
+  );
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease;
+}
+.lang-select:hover,
+.lang-select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(
+    in srgb,
+    var(--surface) 82%,
+    rgba(37, 99, 235, 0.14) 18%
+  );
+}
+@media (max-width: 720px) {
+  .lang-select {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}
+.theme-toggle.is-day {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border) 40%);
+  color: var(--accent);
+  background: color-mix(
+    in srgb,
+    var(--surface) 82%,
+    rgba(37, 99, 235, 0.14) 18%
+  );
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+.theme-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+@media (max-width: 720px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .site-nav {
+    order: 3;
+    justify-content: center;
+    gap: 18px;
+    padding-left: 31px;
+  }
+  .header-actions {
+    justify-content: space-between;
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

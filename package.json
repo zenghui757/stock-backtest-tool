@@ -1,0 +1,19 @@
+{
+  "name": "stock-backtest-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "股票回测工具:网格 / 马丁格尔 / 定投回测,支持杠杆借贷费率与多平台利率预设",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "serve": "npx http-server -p 8080 -c-1 .",
+    "publish": "node publish.js"
+  },
+  "keywords": [
+    "backtest",
+    "grid",
+    "martingale",
+    "dca",
+    "stock"
+  ],
+  "license": "MIT"
+}

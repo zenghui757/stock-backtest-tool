@@ -1,0 +1,67 @@
+/*
+ * 主题变量（variables.css）
+ * 深色/浅色主题 + 涨跌颜色 --up/--down（红涨绿跌通过 data-color 覆盖）。
+ * 必须最先加载。
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --card: #111827;
+  --ink: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22c55e;
+  --accent-ink: #022c13;
+  --accent-alt: #3b82f6;
+  --surface: #0b1220;
+  --border: #1f2937;
+  --chip-border: #334155;
+  --danger: #f87171;
+  --up: #22c55e;
+  --down: #ef4444;
+  --shadow-soft: 0 24px 60px -32px rgba(6, 12, 24, 0.85);
+  --shadow-light: 0 16px 40px -28px rgba(6, 12, 24, 0.7);
+  --card-section-bg: #1b243a;
+  --table-row: color-mix(
+    in srgb,
+    var(--surface) 72%,
+    rgba(255, 255, 255, 0.18)
+  );
+  --table-row-alt: color-mix(
+    in srgb,
+    var(--surface) 60%,
+    rgba(59, 130, 246, 0.32)
+  );
+}
+:root[data-theme="day"] {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --ink: #111827;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-ink: #f8fafc;
+  --accent-alt: #16a34a;
+  --surface: #ffffff;
+  --border: #d8dee9;
+  --chip-border: #cbd5f5;
+  --danger: #dc2626;
+  --up: #16a34a;
+  --down: #dc2626;
+  --shadow-soft: 0 28px 64px -38px rgba(15, 23, 66, 0.35);
+  --shadow-light: 0 18px 36px -26px rgba(15, 23, 66, 0.25);
+  --card-section-bg: #f9f9f9;
+  --table-row: color-mix(in srgb, var(--surface) 94%, rgba(59, 130, 246, 0.16));
+  --table-row-alt: color-mix(
+    in srgb,
+    var(--surface) 86%,
+    rgba(37, 99, 235, 0.28)
+  );
+}
+:root[data-color="red-up"] {
+  --up: #ef4444;
+  --down: #22c55e;
+}
+:root[data-color="red-up"][data-theme="day"] {
+  --up: #dc2626;
+  --down: #16a34a;
+}

@@ -1,0 +1,464 @@
+/* ============================================================
+ * 移动端 / 平板适配（mobile.css）
+ * 仅调整展示样式，不改动任何业务逻辑。
+ * 断点体系（参照移动端优先最佳实践）：
+ *   ≤767px            手机（竖屏/横屏）
+ *   768px–1023px      平板竖屏（iPad Portrait）
+ *   1024px–1279px     平板横屏 / 小屏笔记本
+ *   ≥1280px           桌面
+ * 关键点：
+ *   - 44px 最小触控目标（WCAG 2.5.8）在 ≤1023px 全部生效
+ *   - env(safe-area-inset-*) 适配刘海屏 / Home 指示条
+ *   - 任意断点（320px–1440px）页面无横向溢出
+ * ============================================================ */
+
+/* ============================================================
+ * 通用布局修复（所有尺寸生效，仅 CSS 不改逻辑）
+ * ============================================================ */
+/* 隐藏的开关复选框不得撑宽（被 .form-field input 的 width:100% 覆盖） */
+.switch-input {
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+}
+/* 结果表容器允许横向滚动，避免表格撑破页面 */
+.result-table-wrap {
+  overflow-x: auto;
+}
+/* 底部标签栏：仅手机显示（≤767px 见下），桌面隐藏 */
+.mobile-tabbar {
+  display: none;
+}
+
+/* ============================================================
+ * 手机 + 平板通用：触控优化（≤1023px 生效）
+ * ============================================================ */
+@media (max-width: 1023px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation; /* 消除移动端 300ms 点击延迟 */
+  }
+  body {
+    overflow-x: hidden; /* 兜底：防止个别元素横向撑破页面 */
+  }
+
+  /* ---------- 触控目标 ≥44px（排除步进器等小尺寸内嵌控件） ---------- */
+  .btn,
+  .chip,
+  .nav-tab,
+  .date-trigger,
+  .date-clear,
+  .num-clear,
+  .link-btn,
+  .identity-tab,
+  .asset-tab,
+  .range-tab,
+  .kline-nav-btn,
+  .legend-item,
+  .scroll-btn,
+  .calendar-cell {
+    min-height: 44px;
+  }
+  /* 数字步进器（▲/▼ 竖排双钮）保持与输入框匹配的小尺寸 */
+  .step-btn {
+    min-height: 0;
+    height: 18px;
+  }
+  /* 日历方向/标题按钮保持紧凑（浮层内精确点击场景） */
+  .calendar-nav button,
+  .calendar-title-year,
+  .calendar-title-month {
+    min-height: 32px;
+  }
+
+  /* ---------- 输入框字号 16px，防止 iOS 聚焦自动放大 ---------- */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* ---------- 表格：容器内横向滚动，页面不溢出 ---------- */
+  .result-table-wrap,
+  .table-scroll,
+  .table-container,
+  .year-table-card,
+  .events-table-wrap,
+  [class*="table-wrap"],
+  [class*="table-scroll"] {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---------- 图表画布不超出容器 ---------- */
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ============================================================
+ * 平板竖屏（768px–1023px）
+ * ============================================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 页面容器加宽呼吸感 */
+  .wrap {
+    padding: 0 22px;
+  }
+
+  /* ---------- 分栏：双栏流式排布（修复左栏固定 900px 溢出平板） ----------
+     桌面版 .split-layout 为 var(--left-w,900px) 14px 1fr；JS 记忆的宽度在
+     窄屏下会撑破页面，此处强制改为流式比例（!important 覆盖内联变量） */
+  .split-layout {
+    grid-template-columns: minmax(300px, 46%) 10px minmax(0, 1fr) !important;
+    gap: 0 6px;
+  }
+  .split-resizer {
+    /* 平板宽度由 CSS 流式比例控制：隐藏拖拽条但必须保留占位
+       （display:none 会让 grid 自动布局把 split-right 挤进中轨） */
+    visibility: hidden;
+    pointer-events: none;
+    cursor: default;
+  }
+  .split-left {
+    position: static; /* 取消吸顶内滚，避免平板双滚动条 */
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* ---------- 对比模式：2 栏平铺适配屏幕；3/4 栏保持横向滑动 ---------- */
+  .compare-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  /* ---------- 参数网格：平板两列 ---------- */
+  .param-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* ---------- 页头：品牌居中、操作项右侧，导航单行 ---------- */
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  /* ---------- 底部安全区（横屏刘海） ---------- */
+  .site-footer {
+    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ============================================================
+ * 平板横屏 / 小屏笔记本（1024px–1279px）
+ * ============================================================ */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* 分栏左栏收敛为流式比例，避免固定 900px 挤压右栏 */
+  .split-layout {
+    grid-template-columns: minmax(360px, 46%) 12px minmax(0, 1fr) !important;
+    gap: 0 6px;
+  }
+  /* 同上：拖拽条宽度由 CSS 控制，保留占位但不可交互 */
+  .split-resizer {
+    visibility: hidden;
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
+/* ============================================================
+ * 手机（≤767px）
+ * ============================================================ */
+@media (max-width: 767px) {
+  /* 底部标签栏已改为页头下拉选择（nav-select），不再需要固定底栏；
+     仅保留安全区留白，避免内容贴住 Home 指示条 */
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body.op-log-open {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  /* 页头下拉导航（nav-select）在手机端独占一行，不再隐藏 */
+
+  /* ---------- 页头：品牌 + 操作项一行，下拉导航独占下一行 ---------- */
+  .header-inner {
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+    gap: 8px;
+  }
+  .nav-select {
+    order: 5;
+    flex: 1 1 100%;
+    max-width: none;
+    margin-top: 2px;
+  }
+  .brand {
+    position: static;
+    transform: none;
+    margin: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .brand-text {
+    font-size: 18px;
+    padding: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .header-actions {
+    margin-left: 0;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 6px;
+    min-width: 0;
+  }
+  /* 字号选择在手机上隐藏：CSS zoom 在 iOS 支持不稳定，且移动端浏览器自带缩放 */
+  #fontSizeSelect {
+    display: none !important;
+  }
+  .lang-select {
+    padding: 6px 9px;
+    font-size: 12px;
+    max-width: 30vw;
+  }
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  /* 颜色切换按钮允许省略，窄屏时压缩文字 */
+  .color-mode-toggle {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  /* 英文标签较长（Green Up / Red Down），允许折行避免溢出按钮 */
+  html[lang="en"] .color-mode-toggle {
+    white-space: normal;
+    line-height: 1.2;
+    max-width: 30vw;
+  }
+
+  /* ---------- 悬浮按钮避让底部标签栏 ---------- */
+  .scroll-controls {
+    right: 14px;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ---------- 卡片与网格紧凑 ---------- */
+  .wrap {
+    padding: 0 12px;
+  }
+  .card {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .card-section-title {
+    margin: -12px -12px 12px;
+    padding: 10px 14px;
+  }
+  .topbar {
+    padding: 14px 16px;
+    margin: 14px 0 16px;
+    border-radius: 18px;
+  }
+  .topbar-title h1 {
+    font-size: 20px;
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .topbar-badge {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 12px;
+  }
+
+  /* ---------- 网格单列（参数 / 预览 / 摘要） ---------- */
+  .param-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .split-layout {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+  .split-resizer {
+    display: none !important;
+  }
+  .split-left {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .summary-top,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .result-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+  .date-range {
+    grid-template-columns: 1fr;
+  }
+  .glossary-body {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---------- 对比模式：单列堆叠（切换为普通页签浏览） ---------- */
+  .compare-grid,
+  .compare-mode {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+  }
+  .compare-grid.cols-2,
+  .compare-grid.cols-3,
+  .compare-grid.cols-4 {
+    grid-template-columns: 1fr !important;
+  }
+  .compare-grid .symbol-card {
+    min-height: 0;
+  }
+
+  /* ---------- 表单字段间距 ---------- */
+  .form-field {
+    padding: 10px;
+  }
+  .form-field--action {
+    padding: 0;
+  }
+  .switch-row {
+    padding: 8px 10px;
+  }
+  /* 费率预设 chips 压缩内边距，三个选项尽量一行排下 */
+  .fee-presets .chip {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* ---------- 卡片副标题允许换行（原 nowrap 在窄屏溢出） ---------- */
+  .card-section-title .title-note,
+  .title-note {
+    white-space: normal;
+    margin-left: 0;
+  }
+
+  /* ---------- 字体体系：手机端紧凑 ---------- */
+  body {
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  h2 {
+    font-size: 15px;
+  }
+  h3,
+  .card-section-title h3 {
+    font-size: 14px;
+  }
+  .field-label {
+    font-size: 12px;
+  }
+  .field-note {
+    font-size: 11px;
+  }
+  .dca-table,
+  .result-table,
+  .year-table {
+    font-size: 12px;
+  }
+  .dca-table th,
+  .dca-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .summary-label,
+  .summary-figure,
+  .summary-value {
+    font-size: 12px;
+  }
+  .metric-label {
+    font-size: 11px;
+  }
+  .metric-value {
+    font-size: 17px;
+  }
+  .quote-value {
+    font-size: 22px;
+  }
+  .footer-disclaimer {
+    font-size: 12.5px;
+  }
+
+  /* ---------- 底部日志栏在手机上隐藏（不占空间） ---------- */
+  .op-log {
+    display: none !important;
+  }
+  /* 日志栏隐藏后 body 底部仍保留标签栏避让距离 */
+  body.op-log-open {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* ---------- 图表高度微调（手机上更紧凑） ---------- */
+  .funds-canvas {
+    height: 230px;
+  }
+  .kline-canvas {
+    height: 250px;
+  }
+  .roi-canvas {
+    height: 180px;
+  }
+  .calc-canvas {
+    height: 220px;
+  }
+
+  /* ---------- 结构图：详情面板全宽 + 控件紧凑 ---------- */
+  .details-panel {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    width: auto;
+    max-width: none;
+  }
+  .canvas-controls {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    right: 8px;
+  }
+  .pan-hint {
+    top: 8px;
+    left: 8px;
+    max-width: 78%;
+  }
+
+  /* ---------- 页脚底部让出标签栏 ---------- */
+  .site-footer {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ---------- 英文适配（窄屏更长文本） ---------- */
+  html[lang="en"] .brand-text {
+    font-size: 16px;
+  }
+  html[lang="en"] .topbar-subtitle {
+    max-width: none;
+  }
+}

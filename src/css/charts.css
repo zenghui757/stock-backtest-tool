@@ -1,0 +1,197 @@
+/*
+ * 图表画布（charts.css）
+ * 资金走势图、图例、悬停提示、K线画布与工具栏（周期/缩放/平移/全屏）。
+ */
+.chart-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+#chartTooltip {
+  position: absolute;
+  pointer-events: none;
+  background: color-mix(
+    in srgb,
+    var(--surface) 72%,
+    rgba(206, 206, 207, 0.6) 90%
+  );
+  color: var(--ink);
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent 30%);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  max-width: 220px;
+  line-height: 1.5;
+  transition:
+    opacity 0.18s ease,
+    left 0.18s ease,
+    top 0.18s ease,
+    transform 0.18s ease;
+  transform: translate(0px, 0px);
+  will-change: left, top, transform, opacity;
+}
+.chart-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent 45%);
+  background: color-mix(in srgb, var(--surface) 90%, transparent 10%);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  box-shadow: var(--shadow-light);
+}
+.legend-item .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend-item .swatch.swatch-invested {
+  background: var(--accent-alt);
+}
+.legend-item .swatch.swatch-value {
+  background: var(--accent);
+}
+.legend-item.is-active {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 15%, transparent 85%);
+}
+.legend-item:not(.is-active) {
+  opacity: 0.6;
+}
+.legend-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.funds-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: 260px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent 15%);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent 45%);
+  border-radius: 20px;
+  cursor: crosshair;
+  box-shadow: var(--shadow-light);
+}
+.kline-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: 300px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent 15%);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent 45%);
+  border-radius: 20px;
+  cursor: grab;
+  box-shadow: var(--shadow-light);
+  /* 触摸手势全部交给 JS（单指平移 / 双指捏合缩放），
+     否则移动端浏览器会把拖动当页面滚动、双指当页面缩放 */
+  touch-action: none;
+}
+.kline-canvas.dragging {
+  cursor: grabbing;
+}
+.kline-canvas:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bg);
+  object-fit: contain;
+}
+.kline-tabs {
+  margin-top: 12px;
+}
+.kline-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.kline-toolbar .kline-tabs {
+  margin-top: 0;
+}
+.kline-nav-controls {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.kline-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--border) 65%, var(--accent) 35%);
+  background: color-mix(
+    in srgb,
+    var(--surface) 85%,
+    rgba(37, 99, 235, 0.08) 15%
+  );
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease;
+}
+.kline-nav-btn:hover,
+.kline-nav-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(
+    in srgb,
+    var(--surface) 82%,
+    rgba(37, 99, 235, 0.14) 18%
+  );
+}
+.charts-divider {
+  height: 1px;
+  margin: 18px 0 4px;
+  background: color-mix(in srgb, var(--border) 60%, transparent 40%);
+}
+.charts-card .title-note {
+  white-space: normal;
+  text-align: right;
+}
+.roi-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: 200px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent 15%);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent 45%);
+  border-radius: 20px;
+  box-shadow: var(--shadow-light);
+}
+.roi-chart-card {
+  position: relative; /* tooltip 定位基准 */
+}
+.roi-chart-block {
+  position: relative; /* tooltip 定位基准 */
+}

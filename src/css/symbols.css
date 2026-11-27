@@ -1,0 +1,215 @@
+/*
+ * 标的选择卡片（symbols.css）
+ * 输入行、联想搜索面板、快捷 chips、资产/区间/数据源页签、报价卡片。
+ */
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.symbol-row {
+  align-items: stretch;
+}
+#symbolInput {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: 0;
+}
+.suggestion-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent 40%);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 96%, transparent 4%);
+  box-shadow: 0 18px 40px -26px rgba(37, 99, 235, 0.35);
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  width: auto;
+  max-width: none;
+  z-index: 30;
+  box-sizing: border-box;
+}
+.suggestion-panel[hidden] {
+  display: none;
+}
+.suggestion-item {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 0;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+  background: color-mix(in srgb, var(--surface) 94%, transparent 6%);
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+}
+.suggestion-item:hover,
+.suggestion-item:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 12%, transparent 88%);
+}
+.suggestion-item + .suggestion-item {
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent 35%);
+}
+.suggestion-name {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 15px;
+}
+.suggestion-meta {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+.chip {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--chip-border) 65%, transparent 35%);
+  background: color-mix(in srgb, var(--surface) 88%, transparent 12%);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+  box-shadow: var(--shadow-light);
+}
+.chip:hover,
+.chip:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  box-shadow: 0 16px 36px -26px rgba(34, 197, 94, 0.55);
+}
+.chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.asset-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.chip.asset-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  box-shadow: 0 16px 36px -26px rgba(34, 197, 94, 0.55);
+}
+.range-tabs {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+/* 定投参数：预设时长 */
+.dca-preset-tabs {
+  align-items: center;
+}
+.dca-preset-tabs .preset-label {
+  margin: 0 6px 0 0;
+  white-space: nowrap;
+}
+.dca-preset-tabs .chip.range-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+/* 数据源选择 */
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.source-row .field-label {
+  margin: 0;
+  font-size: 13px;
+}
+.source-select {
+  font-size: 12px;
+  padding: 7px 12px;
+  max-width: 220px;
+}
+.source-select:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.chip.range-tab {
+  border-color: color-mix(in srgb, var(--border) 80%, transparent 20%);
+}
+.chip.range-tab.is-active {
+  background: color-mix(in srgb, var(--accent-alt) 18%, transparent 82%);
+  color: var(--accent-alt);
+  border-color: var(--accent-alt);
+  box-shadow: 0 16px 36px -26px rgba(59, 130, 246, 0.5);
+}
+/* K线周期选中常亮 */
+.chip.kline-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  box-shadow: 0 16px 36px -26px rgba(34, 197, 94, 0.55);
+}
+/* 投资身份选中常亮 */
+.chip.identity-tab.is-active {
+  background: color-mix(in srgb, var(--accent-alt) 18%, transparent 82%);
+  color: var(--accent-alt);
+  border-color: var(--accent-alt);
+  box-shadow: 0 16px 36px -26px rgba(59, 130, 246, 0.5);
+}
+
+@media (max-width: 640px) {
+  .symbol-row .chips .chip:last-child {
+    display: none;
+  }
+}
+.quote-card {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent 45%);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent 12%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-light);
+}
+.quote-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.quote-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.quote-value {
+  font-size: 26px;
+  font-weight: 600;
+}
+.quote-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quote-status {
+  font-size: 12px;
+}

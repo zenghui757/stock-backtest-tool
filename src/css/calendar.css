@@ -1,0 +1,223 @@
+/*
+ * 日历浮层（calendar.css）
+ * 日期选择器弹出面板：标题/导航/星期/日/月/年网格与选中态。
+ */
+.date-panel {
+  position: fixed;
+  min-width: 221px;
+  background: color-mix(in srgb, var(--surface) 95%, #e8effd 25%);
+  border: 0px solid color-mix(in srgb, var(--border) 50%, transparent 50%);
+  border-radius: 18px;
+  box-shadow:
+    0 28px 60px -26px rgba(15, 23, 42, 0.55),
+    0 18px 36px -20px rgba(34, 197, 94, 0.18),
+    0 -6px 12px -4px rgba(15, 23, 42, 0.15);
+  padding: 12px 12px 14px;
+  z-index: 2000;
+  display: grid;
+  gap: 10px;
+  opacity: 0;
+  overflow: visible;
+  transform-origin: top center;
+  transform: scaleY(0.75);
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+  font-size: 0.68rem;
+}
+.date-panel.is-open {
+  opacity: 1;
+  transform: scaleY(1);
+  pointer-events: auto;
+}
+.date-panel.is-opening-above {
+  transform-origin: bottom center;
+  transform: scaleY(0.75);
+}
+.date-panel.is-opening-above.is-open {
+  transform: scaleY(1);
+}
+.date-panel[hidden] {
+  display: none;
+}
+.date-panel::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: var(--arrow-left, 24px);
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  background: inherit;
+  border: none;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.35);
+  z-index: 1;
+}
+.date-panel::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: calc(var(--arrow-left, 24px) - 1px);
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  background: color-mix(in srgb, var(--border) 50%, transparent 50%);
+  z-index: 0;
+}
+.date-panel.is-above::after {
+  top: auto;
+  bottom: -8px;
+  transform: rotate(225deg);
+}
+.date-panel.is-above::before {
+  top: auto;
+  bottom: -9px;
+  transform: rotate(225deg);
+}
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--border) 45%, transparent 55%);
+}
+.calendar-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 1em;
+}
+.calendar-title-year,
+.calendar-title-month {
+  background: none;
+  border: none;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 10px;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.calendar-title-year:hover,
+.calendar-title-year:focus-visible,
+.calendar-title-month:hover,
+.calendar-title-month:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 12%, transparent 88%);
+}
+.calendar-title-year.is-active,
+.calendar-title-month.is-active {
+  background: color-mix(in srgb, var(--accent) 15%, transparent 85%);
+  color: var(--accent);
+}
+.calendar-title-separator {
+  color: var(--muted);
+  font-size: 12px;
+}
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.calendar-nav button {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent 50%);
+  background: color-mix(in srgb, var(--surface) 94%, transparent 6%);
+  color: color-mix(in srgb, var(--ink) 85%, var(--muted) 15%);
+  cursor: pointer;
+  font-size: 1em;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.calendar-nav button:hover,
+.calendar-nav button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent 82%);
+  color: var(--accent-ink);
+}
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--muted);
+  gap: 5px;
+  padding-bottom: 4px;
+}
+.calendar-weekdays span {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.date-panel.is-month-view .calendar-weekdays,
+.date-panel.is-year-view .calendar-weekdays {
+  display: none;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.calendar-grid.is-month-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px 6px;
+}
+.calendar-grid.is-year-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px 6px;
+}
+.calendar-cell {
+  padding: 7px 0;
+  border-radius: 10px;
+  border: none;
+  background: color-mix(in srgb, var(--surface) 96%, transparent 4%);
+  color: color-mix(in srgb, var(--ink) 88%, var(--muted) 12%);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.calendar-grid.is-month-grid .calendar-cell,
+.calendar-grid.is-year-grid .calendar-cell {
+  padding: 8px 0;
+  font-size: 1em;
+}
+.date-panel.is-year-view .calendar-cell.is-muted {
+  color: color-mix(in srgb, var(--muted) 60%, transparent 40%);
+}
+.calendar-cell.is-muted {
+  color: color-mix(in srgb, var(--muted) 70%, transparent 30%);
+  background: color-mix(in srgb, var(--surface) 94%, transparent 6%);
+}
+.calendar-cell:hover,
+.calendar-cell:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 16%, transparent 84%);
+  color: var(--accent-ink);
+  box-shadow: 0 14px 30px -18px rgba(34, 197, 94, 0.45);
+}
+.calendar-cell.is-selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 18px 36px -22px rgba(34, 197, 94, 0.55);
+}
+.calendar-cell.is-today:not(.is-selected) {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent 55%);
+}
+.calendar-title-month:disabled {
+  cursor: default;
+  background: none;
+  color: var(--muted);
+}
