@@ -100,9 +100,10 @@ function addPosition(pos, ctx) {
  * @returns {object|null} 事件对象
  */
 function closeOnTP(pos, ctx) {
-  const { date } = ctx;
+  const { date, price } = ctx;
   if (!pos.positionOpen || pos.units <= 0) return null;
-  const tp = pos.avgCost * (1 + pos.tpPct);
+  // 成交价由调用方传入（与触发判断共用同一个止盈价，避免两处公式不同步）
+  const tp = price > 0 ? price : Deps.get("MartingalePosition").takeProfitPrice(pos);
   const fee = pos.feeOf(tp * pos.units);
   const pnl = (tp - pos.avgCost) * pos.units - fee;
   pos.realized += pnl;

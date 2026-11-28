@@ -152,9 +152,10 @@ function runMartingale(series, params) {
       Position.trackMargin(pos);
     }
 
-    // 止盈：仅当当日最高价达到止盈价才触发(与原版一致)
-    const tpPrice = pos.avgCost * (1 + pos.tpPct);
-    const tpEv = bar.high >= tpPrice ? Trades.closeOnTP(pos, { date: bar.date }) : null;
+    // 止盈：当日最高价触及止盈价即按止盈价成交。
+    // 止盈价统一由 Position.takeProfitPrice 给出（按占用保证金的收益率，已含杠杆换算）
+    const tpPrice = Position.takeProfitPrice(pos);
+    const tpEv = bar.high >= tpPrice ? Trades.closeOnTP(pos, { date: bar.date, price: tpPrice }) : null;
     if (tpEv) events.push(tpEv);
 
     // 借贷利息

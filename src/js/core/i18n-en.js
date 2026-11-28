@@ -15,7 +15,7 @@ const I18N_HTML_EN = {
     mgDrop: "Add Trigger Drop",
     mgDropNote: "Trigger an add when price falls this % from the last open price (0.2-50%)",
     mgTp: "Take Profit (TP)",
-    mgTpNote: "Close the cycle when the whole position's floating return (on weighted average cost) reaches this % (0.2-1000%)",
+    mgTpNote: "Close the cycle when floating P/L on margin reaches this % (leverage included; 0.2-1000%)",
     mgInitial: "Opening Amount",
     mgInitialNote: "Opening amount at cycle start; opened at the start day's open price",
     mgAddBase: "Add Amount",

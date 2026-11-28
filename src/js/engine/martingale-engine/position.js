@@ -79,6 +79,23 @@ function liqPriceOf(pos) {
 }
 
 /**
+ * 止盈价 —— 唯一计算公式，触发判断与成交价都必须走这里。
+ *
+ * 口径是「当前占用保证金的收益率」，与定投的 (市值−投入)/投入 一致：
+ *   浮盈   = (P − 均价) × 份额
+ *   份额   = 保证金 × 杠杆 ÷ 均价
+ *   ⇒ 浮盈 ÷ 保证金 = (P ÷ 均价 − 1) × 杠杆
+ * 令其等于 tpPct，得 P = 均价 × (1 + tpPct ÷ 杠杆)。
+ *
+ * 杠杆为 1 时退化成「价格涨 tpPct%」，与原实现完全一致；
+ * 杠杆大于 1 时必须除以杠杆，否则设 1.5% 止盈实际会赚到 1.5%×杠杆。
+ */
+function takeProfitPrice(pos) {
+  const lev = Math.max(1, Number(pos.leverage) || 1);
+  return pos.avgCost * (1 + pos.tpPct / lev);
+}
+
+/**
  * 跟踪保证金峰值(用于"最大持仓保证金"指标)
  */
 function trackMargin(pos) {
@@ -87,4 +104,4 @@ function trackMargin(pos) {
   if (util > pos.peakMarginPct) pos.peakMarginPct = util;
 }
 
-Deps.register("MartingalePosition", { create: createMartingalePosition, resetCycle, unrealizedAt, liqPriceOf, trackMargin });
+Deps.register("MartingalePosition", { create: createMartingalePosition, resetCycle, unrealizedAt, liqPriceOf, takeProfitPrice, trackMargin });
