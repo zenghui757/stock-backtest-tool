@@ -8,8 +8,8 @@
  * refreshFormatters：重建数字/货币格式化器。
  * ============================================================
  */
-const LANG_LOCALES = { zh: "zh-CN", en: "en-US", ja: "ja-JP", ko: "ko-KR", es: "es-ES" };
-const LANG_SUPPORTED = ["zh", "en", "ja", "ko", "es"];
+const LANG_LOCALES = { zh: "zh-CN", en: "en-US", ja: "ja-JP", ko: "ko-KR", es: "es-ES", ru: "ru-RU" };
+const LANG_SUPPORTED = ["zh", "en", "ja", "ko", "es", "ru"];
 
 function refreshFormatters() {
   numberFmt2 = new Intl.NumberFormat(LOCALE, {
@@ -24,6 +24,7 @@ function detectLangCode() {
   if (nav.startsWith("ja")) return "ja";
   if (nav.startsWith("ko")) return "ko";
   if (nav.startsWith("es")) return "es";
+  if (nav.startsWith("ru")) return "ru";
   if (nav.startsWith("zh")) return "zh";
   return "en";
 }
