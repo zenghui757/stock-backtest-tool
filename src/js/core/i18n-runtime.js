@@ -2,17 +2,30 @@
  * ============================================================
  * 语言 / 主题 / 涨跌颜色运行时（i18n-runtime.js）
  * initLang / switchLanguage：语言状态与 localStorage 持久化。
+ * 支持 zh / en / ja / ko / es；未翻译长尾词条自动回退英文。
  * applyI18n：按 data-i18n / data-i18n-title 应用静态文案。
  * initColorMode / applyColorMode：涨跌颜色模式。
  * refreshFormatters：重建数字/货币格式化器。
  * ============================================================
  */
+const LANG_LOCALES = { zh: "zh-CN", en: "en-US", ja: "ja-JP", ko: "ko-KR", es: "es-ES" };
+const LANG_SUPPORTED = ["zh", "en", "ja", "ko", "es"];
+
 function refreshFormatters() {
   numberFmt2 = new Intl.NumberFormat(LOCALE, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
   applyCurrencyCode(globalCurrencyState.code);
+}
+
+function detectLangCode() {
+  const nav = String((navigator.language || "zh-CN")).toLowerCase();
+  if (nav.startsWith("ja")) return "ja";
+  if (nav.startsWith("ko")) return "ko";
+  if (nav.startsWith("es")) return "es";
+  if (nav.startsWith("zh")) return "zh";
+  return "en";
 }
 
 function initLang() {
@@ -22,18 +35,15 @@ function initLang() {
   } catch (e) {
     // ignore
   }
-  if (saved === "en" || saved === "zh") {
-    IS_EN = saved === "en";
-  } else {
-    IS_EN = /^en/i.test((navigator.language || "") || "");
-  }
-  LOCALE = IS_EN ? "en-US" : "zh-CN";
-  TEXT = IS_EN ? TEXT_EN : TEXT_ZH;
+  LANG = LANG_SUPPORTED.includes(saved) ? saved : detectLangCode();
+  IS_EN = LANG !== "zh";
+  LOCALE = LANG_LOCALES[LANG] || "zh-CN";
+  TEXT = (window.TEXT_BY_LANG && window.TEXT_BY_LANG[LANG]) || (IS_EN ? TEXT_EN : TEXT_ZH);
   refreshFormatters();
 }
 
 function applyI18n(scope = document) {
-  const dict = I18N_HTML[IS_EN ? "en" : "zh"] || I18N_HTML.zh;
+  const dict = I18N_HTML[LANG] || I18N_HTML.zh;
   scope.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (key && dict[key] != null) el.textContent = dict[key];
@@ -44,8 +54,8 @@ function applyI18n(scope = document) {
   });
   if (scope === document || scope === document.body) {
     const langSelect = document.querySelector("#langSelect");
-    if (langSelect) langSelect.value = IS_EN ? "en" : "zh";
-    document.documentElement.lang = IS_EN ? "en" : "zh-CN";
+    if (langSelect) langSelect.value = LANG;
+    document.documentElement.lang = LOCALE;
     if (dict.pageTitle) document.title = dict.pageTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && dict.metaDescription) {
@@ -58,8 +68,8 @@ function applyI18n(scope = document) {
   }
   const compareCols = document.querySelector("#compareCols");
   if (compareCols && !compareCols.hidden) {
-    compareCols.querySelectorAll("option").forEach((o, i) => {
-      o.textContent = IS_EN ? `${o.value} cols` : `${o.value} 栏`;
+    compareCols.querySelectorAll("option").forEach((o) => {
+      o.textContent = (IS_EN ? o.value + " cols" : o.value + " 栏");
     });
   }
 }
@@ -107,11 +117,13 @@ function getColorModeLabelHtml() {
 }
 
 function switchLanguage(next) {
-  IS_EN = next === "en";
-  LOCALE = IS_EN ? "en-US" : "zh-CN";
-  TEXT = IS_EN ? TEXT_EN : TEXT_ZH;
+  if (!LANG_SUPPORTED.includes(next)) next = "zh";
+  LANG = next;
+  IS_EN = next !== "zh";
+  LOCALE = LANG_LOCALES[LANG] || "zh-CN";
+  TEXT = (window.TEXT_BY_LANG && window.TEXT_BY_LANG[LANG]) || (IS_EN ? TEXT_EN : TEXT_ZH);
   try {
-    localStorage.setItem(LANG_KEY, IS_EN ? "en" : "zh");
+    localStorage.setItem(LANG_KEY, LANG);
   } catch (e) {
     // ignore
   }

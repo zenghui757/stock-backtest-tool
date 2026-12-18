@@ -204,7 +204,7 @@ function wire() {
   if (langSelect) {
     langSelect.addEventListener("change", () => {
       switchLanguage(langSelect.value);
-      if (typeof logInfo === "function") logInfo("界面", (IS_EN ? "Language: " : "语言：") + (langSelect.value === "en" ? "English" : "中文"));
+      if (typeof logInfo === "function") logInfo("界面", (IS_EN ? "Language: " : "语言：") + LANG);
       applyTheme(root.getAttribute("data-theme") === "day" ? "day" : "night");
       panels.forEach((p) => p.onLangChange());
       if (martingalePanel) martingalePanel.onLangChange();

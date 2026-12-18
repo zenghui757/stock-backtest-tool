@@ -304,15 +304,15 @@ function createGridPanel(scope, prefix) {
       panel.els.gridResult.hidden = !gridDetailed;
       panel.els.gridResultSimple.hidden = gridDetailed;
       panel.els.gridViewToggle.textContent = gridDetailed
-        ? I18N_HTML[IS_EN ? "en" : "zh"].viewSimple
-        : I18N_HTML[IS_EN ? "en" : "zh"].viewDetailed;
+        ? I18N_HTML[LANG].viewSimple
+        : I18N_HTML[LANG].viewDetailed;
     });
   }
   if (panel.els.gridEventsToggle && panel.els.gridEventsTable) {
     panel.els.gridEventsToggle.addEventListener("click", () => {
       const collapsed = !panel.els.gridEventsTable.classList.contains("collapsed");
       panel.els.gridEventsTable.classList.toggle("collapsed", collapsed);
-      panel.els.gridEventsToggle.textContent = I18N_HTML[IS_EN ? "en" : "zh"][
+      panel.els.gridEventsToggle.textContent = I18N_HTML[LANG][
         collapsed ? "mgExpand" : "mgCollapse"
       ];
     });

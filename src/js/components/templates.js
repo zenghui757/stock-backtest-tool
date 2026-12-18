@@ -392,23 +392,23 @@ function panelTemplateHtml(prefix) {
         </tr>
        </thead>
        <tbody>
-         <tr><td>定投收益率</td><td class="align-right" data-field="roiPct">—</td><td class="note-cell" data-i18n="dcaNoteRoi">定投收益率 = (期末总资产 − 投入本金) ÷ 投入本金</td></tr>
-         <tr><td>总体收益率</td><td class="align-right" data-field="roiPct">—</td><td class="note-cell" data-i18n="dcaNoteTotalRoi">总体收益率 = 定投收益率（期末总资产 ÷ 投入本金 − 1）</td></tr>
-        <tr><td>期末总收益</td><td class="align-right" data-field="profitValue">—</td><td class="note-cell" data-i18n="dcaNoteProfit">期末总收益 = 期末总资产 − 投入本金</td></tr>
-        <tr><td>投入本金</td><td class="align-right" data-field="cost">—</td><td class="note-cell" data-i18n="dcaNoteCost">投入本金 = 建仓金额 + Σ 各期定投金额</td></tr>
-        <tr><td>期末总资产</td><td class="align-right" data-field="value">—</td><td class="note-cell" data-i18n="dcaNoteValue">期末总资产 = 持有份额 × 最新收盘价</td></tr>
-        <tr><td>年化收益率</td><td class="align-right" data-field="cagr">—</td><td class="note-cell" data-i18n="dcaNoteCagr">CAGR = (期末价 ÷ 期初价)^(1/年数) − 1</td></tr>
+         <tr><td data-i18n="roiTitle">定投收益率</td><td class="align-right" data-field="roiPct">—</td><td class="note-cell" data-i18n="dcaNoteRoi">定投收益率 = (期末总资产 − 投入本金) ÷ 投入本金</td></tr>
+         <tr><td data-i18n="sumTotalRoi">总体收益率</td><td class="align-right" data-field="roiPct">—</td><td class="note-cell" data-i18n="dcaNoteTotalRoi">总体收益率 = 定投收益率（期末总资产 ÷ 投入本金 − 1）</td></tr>
+        <tr><td data-i18n="profitTitle">期末总收益</td><td class="align-right" data-field="profitValue">—</td><td class="note-cell" data-i18n="dcaNoteProfit">期末总收益 = 期末总资产 − 投入本金</td></tr>
+        <tr><td data-i18n="sumCost">投入本金</td><td class="align-right" data-field="cost">—</td><td class="note-cell" data-i18n="dcaNoteCost">投入本金 = 建仓金额 + Σ 各期定投金额</td></tr>
+        <tr><td data-i18n="sumValue">期末总资产</td><td class="align-right" data-field="value">—</td><td class="note-cell" data-i18n="dcaNoteValue">期末总资产 = 持有份额 × 最新收盘价</td></tr>
+        <tr><td data-i18n="sumCagr">年化收益率</td><td class="align-right" data-field="cagr">—</td><td class="note-cell" data-i18n="dcaNoteCagr">CAGR = (期末价 ÷ 期初价)^(1/年数) − 1</td></tr>
         <tr class="is-extra"><td>买入次数</td><td class="align-right" data-field="buys">—</td><td class="note-cell" data-i18n="dcaNoteBuys">买入次数 = 建仓（若开启）+ 各期定投次数</td></tr>
         <tr class="is-extra"><td>持有份额</td><td class="align-right" data-field="units">—</td><td class="note-cell" data-i18n="dcaNoteUnits">持有份额 = Σ(各期金额 − 手续费 ÷ 当日收盘价)</td></tr>
         <tr class="is-extra"><td>建仓金额</td><td class="align-right" data-field="initial">—</td><td class="note-cell" data-i18n="dcaNoteInitial">建仓金额 = 起始日一次性买入金额</td></tr>
         <tr class="is-extra"><td>累计手续费</td><td class="align-right" data-field="fees">—</td><td class="note-cell" data-i18n="dcaNoteFees">累计手续费 = Σ 各笔买入手续费（费率 × 金额，单次最低下限）</td></tr>
-        <tr class="is-extra"><td>最大回撤</td><td class="align-right" data-field="maxDrawdown">—</td><td class="note-cell" data-i18n="dcaNoteDrawdown">最大回撤 = 持仓市值曲线峰值到谷底的最大跌幅（含各期投入）</td></tr>
+        <tr class="is-extra"><td data-i18n="mgMaxDrawdown">最大回撤</td><td class="align-right" data-field="maxDrawdown">—</td><td class="note-cell" data-i18n="dcaNoteDrawdown">最大回撤 = 持仓市值曲线峰值到谷底的最大跌幅（含各期投入）</td></tr>
         <tr class="is-extra"><td>XIRR 现金流年化</td><td class="align-right" data-field="xirr">—</td><td class="note-cell" data-i18n="dcaNoteXirr">XIRR = 按每笔投入与期末资产的时间加权收益率（IRR），比简单收益率更准确</td></tr>
         <tr class="is-extra"><td>一次性买入收益</td><td class="align-right" data-field="lumpRoi">—</td><td class="note-cell" data-i18n="dcaNoteLump">一次性买入 = 首笔买入日将全部投入一次性买入并持有到期（基准对比）</td></tr>
         <tr class="is-extra"><td>现金收益</td><td class="align-right" data-field="cashRoi">—</td><td class="note-cell" data-i18n="dcaNoteCash">现金 = 全部投入未投资，收益率恒为 0（基准对比）</td></tr>
         <tr class="is-extra"><td>实际收益率（扣通胀）</td><td class="align-right" data-field="realRoi">—</td><td class="note-cell" data-i18n="dcaNoteReal">实际收益率 = (1 + XIRR) ÷ (1 + 年通胀率) − 1</td></tr>
         <tr class="is-extra"><td>最大连续亏损</td><td class="align-right" data-field="lossDays">—</td><td class="note-cell" data-i18n="dcaNoteLossDays">期间收益为负的最长连续天数</td></tr>
-        <tr class="is-extra"><td>回本时间</td><td class="align-right" data-field="recoverDays">—</td><td class="note-cell" data-i18n="dcaNoteRecover">最大回撤谷底后市值恢复到回撤前峰值所需天数（未恢复显示 —）</td></tr>
+        <tr class="is-extra"><td data-i18n="mgRecoverDays">回本时间</td><td class="align-right" data-field="recoverDays">—</td><td class="note-cell" data-i18n="dcaNoteRecover">最大回撤谷底后市值恢复到回撤前峰值所需天数（未恢复显示 —）</td></tr>
         <tr class="is-extra"><td>年化波动率</td><td class="align-right" data-field="vol">—</td><td class="note-cell" data-i18n="dcaNoteVol">期间收益率的年化标准差</td></tr>
         <tr class="is-extra"><td>夏普比率</td><td class="align-right" data-field="sharpe">—</td><td class="note-cell" data-i18n="dcaNoteSharpe">夏普 = (XIRR − 无风险利率) ÷ 年化波动率</td></tr>
         <tr class="is-extra"><td>Sortino 比率</td><td class="align-right" data-field="sortino">—</td><td class="note-cell" data-i18n="dcaNoteSortino">Sortino = (XIRR − 无风险利率) ÷ 下行波动率</td></tr>

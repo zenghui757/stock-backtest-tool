@@ -40,7 +40,8 @@ const FEE_PRESETS = {
   "binance-vip": { feeRate: 0.05, minFee: 0.1 }, // Binance VIP（现货较高等级）
 };
 
-let IS_EN = false;
+let LANG = "zh"; // 当前语言：zh | en | ja | ko | es
+let IS_EN = false; // 非中文界面开关（供内联英文三元表达式回退）
 // 杠杆借贷利率一键预设（年化 %）：主流加密货币/合约平台常见的借款日利率换算后的年化值，
 // 仅供一键填入参考，实际费率以平台公告为准。
 const BORROW_RATE_PRESETS = {

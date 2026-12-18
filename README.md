@@ -45,8 +45,9 @@
 
 ```bash
 cd 股票回测工具-手机版最终版
-python -m http.server 8080
-# 浏览器打开 http://localhost:8080
+npm start
+# 会启动本地服务器并自动打开 http://127.0.0.1:8080
+# 可选参数：npm start -- --port 9000   /   npm start -- --no-open
 ```
 
 > 直接双击 `index.html` 也可运行；行情拉取受浏览器 CORS 限制，建议走本地服务器。

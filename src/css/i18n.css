@@ -1,0 +1,99 @@
+/*
+ * 多语言适配（i18n.css）
+ * 目标：译文长度差异很大（中文 4 字 → 西班牙语 30 字符）时，按钮、表头与
+ * 日期浮层 / 搜索建议 / 提示条等浮动元素不得溢出或被裁切。
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* 表单控件不超出父容器；选项文本可换行 */
+button,
+select,
+input,
+textarea {
+  max-width: 100%;
+}
+
+.lang-select {
+  min-width: 96px;
+  max-width: 34vw;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 日期选择浮层 ---------- */
+.date-panel {
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+}
+
+/* ---------- 标的搜索建议浮层 ---------- */
+.suggestion-panel {
+  max-width: min(560px, calc(100vw - 24px));
+}
+
+.suggestion-item {
+  height: auto;
+  min-height: 36px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.suggestion-name,
+.suggestion-meta {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 顶部 / 底部提示条 ---------- */
+#screen-toast {
+  max-width: calc(100vw - 28px);
+}
+
+.screen-toast-item {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 右下角浮动滚动按钮 ---------- */
+.scroll-controls {
+  max-width: calc(100vw - 48px);
+}
+
+/* ---------- 弹性容器允许文字让位 ---------- */
+.topbar,
+.topbar-inner,
+.dca-topbar,
+.card-header,
+.toolbar,
+.toolbar-row,
+.field-row {
+  min-width: 0;
+}
+
+.topbar h1,
+.topbar h2,
+.topbar h3 {
+  overflow-wrap: anywhere;
+}
+
+/* 表格 / 指标卡标题可换行，防止英文 / 德西语长词撑破列宽 */
+.metric-label,
+.metric-title,
+.stat-label,
+.kpi-label,
+th,
+.tab,
+.tab-btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

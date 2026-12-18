@@ -264,8 +264,8 @@ function createMartingalePanel(scope, prefix) {
       panel.els.mgResult.hidden = !mgDetailed;
       mgResultSimple.hidden = mgDetailed;
       mgViewToggle.textContent = mgDetailed
-        ? I18N_HTML[IS_EN ? "en" : "zh"].viewSimple
-        : I18N_HTML[IS_EN ? "en" : "zh"].viewDetailed;
+        ? I18N_HTML[LANG].viewSimple
+        : I18N_HTML[LANG].viewDetailed;
     });
   }
   if (panel.els.mgEventsToggle && panel.els.mgEventsTable) {
@@ -273,7 +273,7 @@ function createMartingalePanel(scope, prefix) {
       const collapsed = !panel.els.mgEventsTable.classList.contains("collapsed");
       panel.els.mgEventsTable.classList.toggle("collapsed", collapsed);
       if (panel.els.mgEventsResizer) panel.els.mgEventsResizer.hidden = collapsed;
-      panel.els.mgEventsToggle.textContent = I18N_HTML[IS_EN ? "en" : "zh"][collapsed ? "mgExpand" : "mgCollapse"];
+      panel.els.mgEventsToggle.textContent = I18N_HTML[LANG][collapsed ? "mgExpand" : "mgCollapse"];
     });
   }
   // 操作明细拖动调整高度

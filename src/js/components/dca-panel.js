@@ -180,8 +180,8 @@ function createDcaPanel(scope, prefix) {
       panel.els.resultSummary.hidden = !dcaDetailed;
       panel.els.resultSummarySimple.hidden = dcaDetailed;
       panel.els.dcaViewToggle.textContent = dcaDetailed
-        ? I18N_HTML[IS_EN ? "en" : "zh"].viewSimple
-        : I18N_HTML[IS_EN ? "en" : "zh"].viewDetailed;
+        ? I18N_HTML[LANG].viewSimple
+        : I18N_HTML[LANG].viewDetailed;
     });
   }
 
