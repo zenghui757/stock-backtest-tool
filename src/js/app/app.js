@@ -155,7 +155,7 @@ function wire() {
     if (themeToggle) {
       const iconEl = themeToggle.querySelector(".theme-icon");
       const textEl = themeToggle.querySelector(".visually-hidden");
-      if (iconEl) iconEl.textContent = isDay ? "☀" : "☾";
+      if (iconEl) iconEl.textContent = isDay ? "" : "";
       if (textEl) textEl.textContent = isDay ? TEXT.themeToNight : TEXT.themeToDay;
       themeToggle.classList.toggle("is-day", isDay);
       themeToggle.setAttribute("aria-pressed", String(isDay));

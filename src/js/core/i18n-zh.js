@@ -115,7 +115,7 @@ const I18N_HTML_ZH = {
     mgCollapse: "收起",
     viewSimple: "简洁视图",
     viewDetailed: "详细视图",
-    liqWarnTitle: "⚠ 强平！",
+    liqWarnTitle: "强平！",
     liqWarnText: "保证金不足以覆盖亏损，账户权益归零（爆仓）。",
     topbarKicker: "标的回测",
     topbarTitle: "定投回测计算器",

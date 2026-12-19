@@ -1,0 +1,192 @@
+/*
+ * 黑白实用主题（mono.css）——最后加载，覆盖装饰性样式。
+ * 原则：中性黑白配色、系统默认字体、直角感（6-8px）圆角、无渐变/无阴影/无毛玻璃。
+ */
+
+/* 系统默认字体栈（含常见中文回退） */
+body {
+  font-family:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif !important;
+  background: var(--bg) !important;
+  transition: none !important;
+}
+
+/* 一律去掉装饰性阴影与文字阴影 */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* 顶栏：纯色 + 1px 底边，去掉毛玻璃 */
+.site-header {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* 品牌字：纯文字，不使用渐变文字 */
+.brand-text {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--ink) !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  padding: 6px 0 !important;
+}
+
+/* 顶部标题卡：纯色卡片 */
+.topbar {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 16px 20px !important;
+  margin: 16px 0 !important;
+  box-shadow: none !important;
+}
+.topbar::before,
+.topbar::after {
+  display: none !important;
+  content: none !important;
+}
+h1 {
+  color: var(--ink) !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+.topbar-kicker {
+  color: var(--muted) !important;
+  letter-spacing: 0 !important;
+}
+.topbar-badge {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--muted) !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+.topbar-badge .dot {
+  background: var(--muted) !important;
+  box-shadow: none !important;
+}
+
+/* 内容卡片：1px 边框 + 8px 圆角 */
+.card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.card:hover {
+  border-color: var(--chip-border) !important;
+  box-shadow: none !important;
+}
+
+/* 按钮：直角化、纯色，不做悬浮位移 */
+.btn,
+.btn-run {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  border: 1px solid var(--accent) !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: opacity 0.15s ease !important;
+}
+.btn:hover,
+.btn-run:hover,
+.btn:active,
+.btn-run:active {
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 0.85 !important;
+}
+
+/* 顶部控件：统一 6px 圆角，去蓝紫混合色 */
+.lang-select,
+.nav-select,
+.theme-toggle {
+  border-radius: 6px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+.lang-select:hover,
+.nav-select:hover,
+.theme-toggle:hover,
+.lang-select:focus-visible,
+.nav-select:focus-visible,
+.theme-toggle:focus-visible {
+  border-color: var(--chip-border) !important;
+  color: var(--ink) !important;
+  background: var(--card) !important;
+}
+
+/* 主题按钮：显示本地化文字标签（原图标被清理后保留可读文字） */
+.theme-toggle {
+  width: auto !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 12px !important;
+  gap: 4px;
+}
+.theme-toggle .theme-icon {
+  display: none !important;
+}
+.theme-toggle .visually-hidden {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  clip: auto !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+}
+
+/* 表单控件：6px 圆角 + 中性边框 */
+input,
+select,
+textarea {
+  border-radius: 6px !important;
+  background: var(--surface) !important;
+  transition: none !important;
+}
+input:focus-visible,
+select:focus-visible {
+  border-color: var(--ink) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 底部渐隐遮罩：改成纯色（或直接隐藏） */
+.result-table-wrap.collapsed::after,
+.table-container.collapsed::after {
+  background: none !important;
+}
+
+/* 表头/标签等装饰背景统一为透明或浅灰块 */
+th {
+  background: var(--card-section-bg) !important;
+}
+
+/* 标签 / 芯片：统一 6px 圆角（去掉胶囊感） */
+.chip,
+.asset-tab,
+.preset-btn,
+.legend-item {
+  border-radius: 6px !important;
+}

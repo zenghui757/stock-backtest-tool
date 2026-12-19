@@ -89,7 +89,7 @@
     mgReservedUsed: '予備証拠金比率',
     mgEvents: '取引明細',
     mgExpand: '開く',
-    liqWarnTitle: '⚠ 強制決済！',
+    liqWarnTitle: '強制決済！',
     liqWarnText: '証拠金が損失を補えず、口座資産がゼロになりました（破綻）。',
     contentOverview: '積立バックテスト計算機 概要',
     symbolNote: '米国株 / A株 / 投資信託 / 暗号資産に対応、日足を自動取得',

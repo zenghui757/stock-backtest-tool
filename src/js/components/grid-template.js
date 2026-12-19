@@ -365,7 +365,7 @@ function gridTemplateHtml(prefix) {
       <button id="${id("gridViewToggle")}" class="link-btn" type="button" data-i18n="viewSimple">简洁视图</button>
      </div>
      <div id="${id("gridWarning")}" class="liq-warning" hidden>
-      <strong data-i18n="liqWarnTitle">⚠ 强平！</strong>
+      <strong data-i18n="liqWarnTitle">强平！</strong>
       <span data-i18n="liqWarnText">保证金不足以覆盖亏损，账户权益归零（爆仓）。</span>
      </div>
      <p class="result-legend" data-i18n="gridLegend">红虚线 = 基准价，绿虚线 = 买入触发价，蓝虚线 = 卖出触发价，黄虚线 = 网格上下界；B 为买入，S 为卖出，红色「爆」为强平</p>

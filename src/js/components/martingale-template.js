@@ -444,7 +444,7 @@ function martingaleTemplateHtml(prefix) {
       <button id="${id("mgViewToggle")}" class="link-btn" type="button" data-i18n="viewSimple">简洁视图</button>
      </div>
      <div id="${id("mgWarning")}" class="liq-warning" hidden>
-      <strong data-i18n="liqWarnTitle">⚠ 爆仓！</strong>
+      <strong data-i18n="liqWarnTitle">爆仓！</strong>
       <span data-i18n="liqWarnText">保证金不足以覆盖亏损，账户权益归零。</span>
      </div>
      <p class="result-legend" id="${id("mgResultLegend")}" data-i18n="mgResultLegend">预警点 = 回测中触及的最危险点（强平价按当日最低价、峰值按历史最高）；最终点 = 期末结算值</p>

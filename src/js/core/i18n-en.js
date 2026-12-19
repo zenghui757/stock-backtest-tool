@@ -115,7 +115,7 @@ const I18N_HTML_EN = {
     mgCollapse: "Collapse",
     viewSimple: "Simple",
     viewDetailed: "Detailed",
-    liqWarnTitle: "⚠ Liquidated!",
+    liqWarnTitle: "Liquidated!",
     liqWarnText: "Margin was insufficient to cover losses; account equity is zero (liquidation).",
     topbarKicker: "Symbol Backtest",
     topbarTitle: "DCA Backtest Calculator",

@@ -45,7 +45,7 @@
     wrap.className = "op-log is-open";
     wrap.innerHTML =
       '<div class="op-log-head">' +
-      '<span class="op-log-title">' + (en ? "📋 Operation Log" : "📋 操作日志") + "</span>" +
+      '<span class="op-log-title">' + (en ? "Operation Log" : "操作日志") + "</span>" +
       '<span class="op-log-count"></span>' +
       '<span class="op-log-actions">' +
       '<button type="button" class="btn op-log-clear">' + (en ? "Clear" : "清空") + "</button>" +

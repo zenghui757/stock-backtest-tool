@@ -419,7 +419,7 @@ function renderKlineChart(
 
   // 全屏模式下：画布右下角绘制"退出全屏"按钮
   if (document.fullscreenElement === canvas) {
-    const label = IS_EN ? "⛶ Exit Fullscreen" : "⛶ 退出全屏";
+    const label = IS_EN ? "Exit Fullscreen" : "退出全屏";
     const bw = 130;
     const bh = 32;
     const bx = displayWidth - bw - 14;

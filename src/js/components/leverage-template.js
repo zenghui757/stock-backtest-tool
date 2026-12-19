@@ -69,7 +69,7 @@ function leverageTemplateHtml(prefix) {
      <div class="lv-kline-block">
       <div class="lv-kline-head">
        <span data-i18n="lvUnderlying">标的</span>
-       <button id="${id("underlyingFullscreen")}" class="kline-nav-btn lv-fs" type="button" title="全屏">⛶</button>
+       <button id="${id("underlyingFullscreen")}" class="kline-nav-btn lv-fs" type="button" title="全屏"></button>
       </div>
       <canvas id="${id("underlyingKline")}" class="kline-canvas" width="900" height="300" aria-label="标的K线" role="img"></canvas>
       <div class="muted small-text" id="${id("underlyingStatus")}"></div>
@@ -78,7 +78,7 @@ function leverageTemplateHtml(prefix) {
      <div class="lv-kline-block">
       <div class="lv-kline-head">
        <span data-i18n="lvLeveraged">杠杆虚拟标的</span>
-       <button id="${id("leveragedFullscreen")}" class="kline-nav-btn lv-fs" type="button" title="全屏">⛶</button>
+       <button id="${id("leveragedFullscreen")}" class="kline-nav-btn lv-fs" type="button" title="全屏"></button>
       </div>
       <canvas id="${id("leveragedKline")}" class="kline-canvas" width="900" height="300" aria-label="杠杆虚拟标的K线" role="img"></canvas>
       <div class="muted small-text" id="${id("leveragedStatus")}"></div>

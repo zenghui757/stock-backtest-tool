@@ -131,9 +131,9 @@ function martingaleSetupOptimize(panel) {
     let dangerCls = "";
     if (allLiq) {
       dangerCls = " opt-best--danger";
-      liqBanner = `<div class="opt-liq-banner opt-liq-banner--danger">⚠ ${IS_EN ? `All ${liqCount} search combos LIQUIDATED — the "best" below is only the least-bad. Do NOT apply blindly.` : `本次 ${liqCount} 组最优参数组合全部爆仓！下方"最优"仅为相对跌幅最小者，切勿直接应用。`}</div>`;
+      liqBanner = `<div class="opt-liq-banner opt-liq-banner--danger">${IS_EN ? `All ${liqCount} search combos LIQUIDATED — the "best" below is only the least-bad. Do NOT apply blindly.` : `本次 ${liqCount} 组最优参数组合全部爆仓！下方"最优"仅为相对跌幅最小者，切勿直接应用。`}</div>`;
     } else if (liqCount > 0) {
-      liqBanner = `<div class="opt-liq-banner">⚠ ${IS_EN ? `${liqCount} of ${totalEvaluated} combos liquidated (auto-excluded); the best params below are liquidation-free.` : `本次 ${totalEvaluated} 组中有 ${liqCount} 组爆仓，已自动排除；下方最优参数未爆仓。`}</div>`;
+      liqBanner = `<div class="opt-liq-banner">${IS_EN ? `${liqCount} of ${totalEvaluated} combos liquidated (auto-excluded); the best params below are liquidation-free.` : `本次 ${totalEvaluated} 组中有 ${liqCount} 组爆仓，已自动排除；下方最优参数未爆仓。`}</div>`;
     }
     opt.bestBox.innerHTML = `<div class="opt-best-head${dangerCls}">${IS_EN ? "Best params" : "最优参数"} (${objLabel(objective)})${best.liquidated ? ` · <span class="liq-value">${IS_EN ? "LIQUIDATED" : "爆仓"}</span>` : ""}</div>${liqBanner}<div class="opt-best-grid">${rows}</div>` +
       `<div class="opt-best-metrics">${IS_EN ? "ROI" : "收益率"} ${bestRoi} · ${IS_EN ? "Max DD" : "最大回撤"} ${bestDd} · ${IS_EN ? "Cycles" : "周期"} ${best.cycles} · ${IS_EN ? "Adds" : "加仓"} ${best.adds}</div>`;

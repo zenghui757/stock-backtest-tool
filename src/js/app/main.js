@@ -35,7 +35,7 @@ function showScreenError(message) {
     }
     const item = document.createElement("div");
     item.className = "screen-toast-item";
-    item.textContent = "⚠ " + String((message && message.message) || message || (IS_EN ? "Unknown error" : "未知错误"));
+    item.textContent = "" + String((message && message.message) || message || (IS_EN ? "Unknown error" : "未知错误"));
     wrap.appendChild(item);
     setTimeout(() => {
       item.remove();
